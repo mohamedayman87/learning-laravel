@@ -17,10 +17,10 @@
             </div>
 
             <p class="mt-3 text-sm/6 text-gray-400">Write a few sentences about yourself.</p>
-
+            <x-forms.error name="idea" />
         </div>
         <button type="submit"
-            class="rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition duration-200 hover:not-focus:bg-indigo-700 hover:shadow-indigo-600/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50">
+            class="rounded-full bg-yellow-500 px-6 py-2.5 text-sm font-semibold text-black shadow-lg shadow-yellow-600/30 transition duration-200 hover:not-focus:bg-yellow-600 hover:shadow-yellow-600/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50">
             update
         </button>
     </form>
