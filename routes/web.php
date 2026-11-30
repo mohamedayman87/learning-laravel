@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Auth\RegisterationController;
+use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\IdeaController;
 use App\Models\Idea;
 use Illuminate\Support\Facades\DB;
@@ -15,4 +17,11 @@ Route::patch('/Ideas/{idea}', [IdeaController::class, 'update']);
 Route::delete('/Ideas/{idea}', [IdeaController::class, 'destroy']);
 Route::post('/Ideas', [IdeaController::class, 'store']);
 
+
+Route::get('/register',[RegisterationController::class , 'create']);
+Route::post('/register',[RegisterationController::class , 'store']);
+
+Route::get('/login',[SessionController::class,'create']);
+Route::post('/login',[SessionController::class,'store']);
+Route::delete('/logout',[SessionController::class,'destroy']);
 

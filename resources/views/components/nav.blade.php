@@ -22,7 +22,19 @@
             <li><a href="/Ideas/clear">Clear All</a></li>
         </ul>
     </div>
-    <div class="navbar-end">
-        <a class="btn">Register</a>
+
+
+
+    <div class="navbar-end space-x-2">
+        @auth
+            <form action="/logout" method="post">
+                @csrf
+                @method('DELETE')
+                <button class="btn hover:bg-yellow-500 hover:text-black">Logout</button>
+            </form>
+        @else
+            <a href="/login" class="btn bg-yellow-500 text-black">Login</a>
+            <a href="/register" class="btn">Register</a>
+        @endauth
     </div>
 </div>
