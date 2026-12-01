@@ -8,20 +8,29 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
-Route::get('/Ideas', [IdeaController::class, 'index']);
-Route::get('/Ideas/create', [IdeaController::class, 'create']);
-Route::get('/Ideas/clear', [IdeaController::class, 'clear']);
-Route::get('/Ideas/{idea}', [IdeaController::class, 'show']);
-Route::get('/Ideas/{idea}/edit', [IdeaController::class, 'edit']);
-Route::patch('/Ideas/{idea}', [IdeaController::class, 'update']);
-Route::delete('/Ideas/{idea}', [IdeaController::class, 'destroy']);
-Route::post('/Ideas', [IdeaController::class, 'store']);
+
+Route::middleware('auth')->group(function () {
+    Route::get('/Ideas', [IdeaController::class, 'index']);
+    Route::get('/Ideas/create', [IdeaController::class, 'create']);
+    Route::get('/Ideas/clear', [IdeaController::class, 'clear']);
+    Route::get('/Ideas/{idea}', [IdeaController::class, 'show']);
+    Route::get('/Ideas/{idea}/edit', [IdeaController::class, 'edit']);
+    Route::patch('/Ideas/{idea}', [IdeaController::class, 'update']);
+    Route::delete('/Ideas/{idea}', [IdeaController::class, 'destroy']);
+    Route::post('/Ideas', [IdeaController::class, 'store']);
+    Route::delete('/logout', [SessionController::class, 'destroy']);
+});
 
 
-Route::get('/register',[RegisterationController::class , 'create']);
-Route::post('/register',[RegisterationController::class , 'store']);
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterationController::class, 'create']);
+    Route::post('/register', [RegisterationController::class, 'store']);
 
-Route::get('/login',[SessionController::class,'create']);
-Route::post('/login',[SessionController::class,'store']);
-Route::delete('/logout',[SessionController::class,'destroy']);
+
+    Route::get('/login', [SessionController::class, 'create'])->name('login');
+    Route::post('/login', [SessionController::class, 'store']);
+});
+
+
+
 
